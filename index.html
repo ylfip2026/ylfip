@@ -20,7 +20,7 @@
       --amber-soft: rgba(251, 191, 36, 0.12);
       --blue: #60a5fa;
       --blue-soft: rgba(96, 165, 250, 0.12);
-      --max-width: 920px;
+      --max-width: 960px;
       --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
@@ -69,8 +69,8 @@
     }
 
     .brand-mark {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 8px;
       background: var(--accent);
       color: #111317;
@@ -84,7 +84,7 @@
     .nav-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.65rem;
+      gap: 0.45rem;
       font-size: 0.9rem;
       color: var(--muted);
     }
@@ -102,8 +102,17 @@
 
     /* Hero */
     header {
-      padding: 2.5rem 0 2rem;
+      padding: 2.25rem 0 2rem;
       border-bottom: 1px solid var(--border);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 0.9rem;
     }
 
     .eyebrow {
@@ -118,7 +127,34 @@
       background: var(--accent-soft);
       padding: 0.3rem 0.7rem;
       border-radius: 999px;
-      margin-bottom: 1rem;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+
+    .sync-pill.live .sync-dot {
+      background: var(--green);
+    }
+
+    .sync-pill.offline .sync-dot {
+      background: var(--accent);
     }
 
     h1 {
@@ -131,22 +167,72 @@
 
     .subtitle {
       color: #cfd4de;
-      font-size: 1.05rem;
-      max-width: 62ch;
+      font-size: 1.04rem;
+      max-width: 64ch;
       margin-bottom: 1.5rem;
     }
 
-    .stats {
+    .repo-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 1.25rem;
-      font-size: 0.88rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.2rem;
+    }
+
+    .repo-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.15rem;
+      font-size: 0.86rem;
       color: var(--muted);
     }
 
-    .stats strong {
+    .repo-stats strong {
       color: var(--text);
       font-weight: 650;
+    }
+
+    .repo-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 0.9rem;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      background: #272d3a;
+      border-color: #3f485b;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #111317;
+    }
+
+    .btn-primary:hover {
+      background: #ff774d;
+      border-color: #ff774d;
     }
 
     /* Search & Filter Toolbar */
@@ -154,7 +240,7 @@
       display: flex;
       flex-direction: column;
       gap: 1rem;
-      padding: 1.75rem 0 1.25rem;
+      padding: 1.75rem 0 1.1rem;
     }
 
     .search-wrap {
@@ -223,7 +309,7 @@
 
     /* Sections */
     .section-block {
-      padding: 1.5rem 0 2.25rem;
+      padding: 1.6rem 0 2.25rem;
       border-bottom: 1px solid var(--border);
     }
 
@@ -247,25 +333,34 @@
       color: var(--muted);
     }
 
-    /* Knowledge Notes Grid */
-    .notes-grid {
+    /* Grids & Cards */
+    .notes-grid,
+    .repo-grid,
+    .ref-list {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 1rem;
     }
 
-    .note-card {
+    .note-card,
+    .repo-card,
+    .snippet {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
+      padding: 1.2rem;
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
 
-    .note-card:hover {
+    .note-card,
+    .repo-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .note-card:hover,
+    .repo-card:hover {
       border-color: #3e4759;
       transform: translateY(-2px);
     }
@@ -311,15 +406,29 @@
       background: var(--green-soft);
     }
 
-    .note-card h3 {
-      font-size: 1.05rem;
+    .note-card h3,
+    .repo-card h3 {
+      font-size: 1.03rem;
       font-weight: 650;
       line-height: 1.35;
     }
 
-    .note-summary {
-      font-size: 0.92rem;
+    .note-summary,
+    .repo-desc {
+      font-size: 0.9rem;
       color: var(--muted);
+    }
+
+    .repo-footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border);
     }
 
     details {
@@ -363,7 +472,8 @@
     }
 
     .note-body code,
-    .snippet code {
+    .snippet code,
+    .guestbook-box code {
       font-family: var(--mono);
       font-size: 0.83em;
       background: var(--bg);
@@ -387,23 +497,55 @@
       display: block;
     }
 
-    /* Quick Reference */
-    .ref-list {
+    /* Commits List */
+    .commit-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1rem;
+      gap: 0.65rem;
     }
 
-    .snippet {
+    .commit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.1rem 1.2rem;
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      transition: border-color 0.15s ease;
     }
 
+    .commit-row:hover {
+      border-color: #3e4759;
+    }
+
+    .commit-msg {
+      font-size: 0.93rem;
+      font-weight: 550;
+      color: var(--text);
+    }
+
+    .commit-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .sha {
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.15rem 0.45rem;
+      border-radius: 6px;
+    }
+
+    /* Quick Reference */
     .snippet h3 {
       font-size: 0.96rem;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.55rem;
     }
 
     .snippet pre {
@@ -459,23 +601,42 @@
       </a>
       <div class="nav-links">
         <a href="#notes">Notes</a>
+        <a href="#activity">Repo Activity</a>
+        <a href="#projects">Repositories</a>
         <a href="#cheatsheets">Cheat Sheets</a>
         <a href="#guestbook">Guestbook</a>
-        <a href="https://github.com/ylfip2026" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </nav>
 
     <header id="top">
-      <div class="eyebrow">Digital Garden &amp; Study Hub</div>
-      <h1>Li Fah's Knowledge Base</h1>
+      <div class="hero-top">
+        <div class="eyebrow">Connected Knowledge Base</div>
+        <div id="sync-pill" class="sync-pill">
+          <span class="sync-dot"></span>
+          <span id="sync-text">Connecting to ylfip2026/ylfip…</span>
+        </div>
+      </div>
+
+      <h1>Li Fah's Knowledge Site</h1>
       <p class="subtitle">
-        A living collection of notes, concepts, and cheat sheets from my university courses,
-        open source experiments, and software engineering practice.
+        A living digital garden and study hub connected directly to my GitHub repository
+        <a href="https://github.com/ylfip2026/ylfip" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">ylfip2026/ylfip</a>.
       </p>
-      <div class="stats">
-        <span><strong id="total-count">6</strong> notes</span>
-        <span><strong>4</strong> topics</span>
-        <span>Maintained by <strong>@ylfip2026</strong></span>
+
+      <div class="repo-bar">
+        <div class="repo-stats">
+          <span>Repo: <strong id="repo-name">ylfip2026/ylfip</strong></span>
+          <span>Branch: <strong id="repo-branch">main</strong></span>
+          <span>Stars: <strong id="repo-stars">—</strong></span>
+          <span>Updated: <strong id="repo-updated">—</strong></span>
+          <span>Notes: <strong id="total-count">6</strong></span>
+        </div>
+        <div class="repo-actions">
+          <button id="refresh-btn" class="btn" type="button">↻ Sync Repo</button>
+          <a class="btn btn-primary" href="https://github.com/ylfip2026/ylfip" target="_blank" rel="noopener noreferrer">
+            Open Repo ↗
+          </a>
+        </div>
       </div>
     </header>
 
@@ -566,20 +727,20 @@
             </details>
           </article>
 
-          <article class="note-card" data-topic="web" data-keywords="github pages static hosting deploy domain">
+          <article class="note-card" data-topic="web" data-keywords="github pages static hosting deploy workflow actions">
             <div class="note-meta">
               <span class="tag">Web Dev</span>
               <span class="stage stage-evergreen">Evergreen</span>
             </div>
             <h3>Publishing with GitHub Pages</h3>
-            <p class="note-summary">Serving static HTML/CSS/JS straight from a repository for free.</p>
+            <p class="note-summary">Serving static HTML/CSS/JS automatically via GitHub Actions on push to <code>main</code>.</p>
             <details>
               <summary>Read note</summary>
               <div class="note-body">
                 <ul>
-                  <li>User site: repo named <code>username.github.io</code> serves at root URL.</li>
-                  <li>Project site: any repo can enable <strong>Settings → Pages</strong> from <code>main</code>.</li>
-                  <li>Always keep the entry file named lowercase <code>index.html</code>.</li>
+                  <li>Push commits to <code>main</code> to trigger <code>.github/workflows/pages.yml</code>.</li>
+                  <li>In <strong>Settings → Pages</strong>, choose <strong>GitHub Actions</strong> or <strong>Deploy from a branch</strong>.</li>
+                  <li>Keep <code>.nojekyll</code> in the root so static files serve unmodified.</li>
                 </ul>
               </div>
             </details>
@@ -629,6 +790,36 @@
         </div>
       </section>
 
+      <section id="activity" class="section-block" aria-labelledby="activity-heading">
+        <div class="section-header">
+          <h2 id="activity-heading">Recent Commits in ylfip2026/ylfip</h2>
+          <span class="count-label" id="commits-status">Loading…</span>
+        </div>
+        <div class="commit-list" id="commit-list">
+          <div class="commit-row">
+            <span class="commit-msg">Loading recent commits from GitHub…</span>
+            <span class="commit-meta">ylfip2026/ylfip</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section-block" aria-labelledby="projects-heading">
+        <div class="section-header">
+          <h2 id="projects-heading">GitHub Repositories (@ylfip2026)</h2>
+          <span class="count-label" id="repos-status">Loading…</span>
+        </div>
+        <div class="repo-grid" id="repo-grid">
+          <article class="repo-card">
+            <h3>ylfip</h3>
+            <p class="repo-desc">Personal knowledge site and Open Source Kickstart repository.</p>
+            <div class="repo-footer">
+              <span>HTML</span>
+              <span>@ylfip2026</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section id="cheatsheets" class="section-block" aria-labelledby="cheatsheets-heading">
         <div class="section-header">
           <h2 id="cheatsheets-heading">Quick Reference</h2>
@@ -636,15 +827,15 @@
         </div>
         <div class="ref-list">
           <div class="snippet">
-            <h3>First-time Git identity</h3>
-            <pre>git config --global user.name "ylfip"
-git config --global user.email "you@example.com"</pre>
-          </div>
-          <div class="snippet">
-            <h3>Sync &amp; push updates</h3>
+            <h3>Update &amp; deploy your site</h3>
             <pre>git add index.html
 git commit -m "Add new knowledge note"
 git push origin main</pre>
+          </div>
+          <div class="snippet">
+            <h3>Pull changes from GitHub</h3>
+            <pre>git fetch origin
+git pull origin main</pre>
           </div>
         </div>
       </section>
@@ -657,7 +848,7 @@ git push origin main</pre>
         <div class="guestbook-box">
           <h3>Leave a note or resource recommendation!</h3>
           <p>
-            Fork <a href="https://github.com/ylfip2026/ylfip" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">this repository</a>,
+            Fork <a href="https://github.com/ylfip2026/ylfip" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">ylfip2026/ylfip</a>,
             add a <code>&lt;section&gt;</code> below with a note or topic suggestion, and open a Pull Request.
           </p>
         </div>
@@ -666,24 +857,38 @@ git push origin main</pre>
     </main>
 
     <footer>
-      <span>ylfip knowledge · Built by Li Fah</span>
+      <span>ylfip knowledge · Connected to github.com/ylfip2026/ylfip</span>
       <span>
-        <a href="https://github.com/ylfip2026" target="_blank" rel="noopener noreferrer">github.com/ylfip2026</a>
+        <a href="https://github.com/ylfip2026" target="_blank" rel="noopener noreferrer">@ylfip2026</a>
       </span>
     </footer>
   </div>
 
   <script>
     (function () {
+      const OWNER = "ylfip2026";
+      const REPO = "ylfip";
+      const CACHE_KEY = "ylfip_github_cache_v1";
+      const CACHE_TTL_MS = 5 * 60 * 1000;
+
       const searchInput = document.getElementById("search-input");
       const filterButtons = document.querySelectorAll(".filter-btn");
-      const cards = document.querySelectorAll(".note-card");
+      const notesGrid = document.getElementById("notes-grid");
       const visibleCount = document.getElementById("visible-count");
+      const totalCountEl = document.getElementById("total-count");
       const emptyState = document.getElementById("empty-state");
+      const syncPill = document.getElementById("sync-pill");
+      const syncText = document.getElementById("sync-text");
+      const refreshBtn = document.getElementById("refresh-btn");
       let activeTopic = "all";
+
+      function getCards() {
+        return Array.from(notesGrid.querySelectorAll(".note-card"));
+      }
 
       function updateNotes() {
         const query = searchInput.value.trim().toLowerCase();
+        const cards = getCards();
         let shown = 0;
 
         cards.forEach((card) => {
@@ -701,6 +906,7 @@ git push origin main</pre>
           }
         });
 
+        totalCountEl.textContent = String(cards.length);
         visibleCount.textContent = `Showing ${shown} of ${cards.length}`;
         emptyState.classList.toggle("visible", shown === 0);
       }
@@ -715,6 +921,144 @@ git push origin main</pre>
       });
 
       searchInput.addEventListener("input", updateNotes);
+
+      function formatDate(iso) {
+        if (!iso) return "—";
+        const d = new Date(iso);
+        return Number.isNaN(d.getTime())
+          ? "—"
+          : d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function renderRepoData(repo, commits, repos) {
+        if (repo && repo.full_name) {
+          document.getElementById("repo-name").textContent = repo.full_name;
+          document.getElementById("repo-branch").textContent = repo.default_branch || "main";
+          document.getElementById("repo-stars").textContent = String(repo.stargazers_count ?? 0);
+          document.getElementById("repo-updated").textContent = formatDate(repo.pushed_at || repo.updated_at);
+        }
+
+        const commitList = document.getElementById("commit-list");
+        const commitsStatus = document.getElementById("commits-status");
+        if (Array.isArray(commits) && commits.length > 0) {
+          commitsStatus.textContent = `Latest ${commits.length}`;
+          commitList.innerHTML = commits
+            .map((c) => {
+              const msg = escapeHtml((c.commit?.message || "").split("\n")[0]);
+              const sha = escapeHtml((c.sha || "").slice(0, 7));
+              const author = escapeHtml(c.commit?.author?.name || OWNER);
+              const date = formatDate(c.commit?.author?.date);
+              const url = escapeHtml(c.html_url || `https://github.com/${OWNER}/${REPO}`);
+              return `
+                <a class="commit-row" href="${url}" target="_blank" rel="noopener noreferrer">
+                  <span class="commit-msg">${msg}</span>
+                  <span class="commit-meta">
+                    <span class="sha">${sha}</span>
+                    <span>${author} · ${date}</span>
+                  </span>
+                </a>
+              `;
+            })
+            .join("");
+        } else {
+          commitsStatus.textContent = "Unavailable";
+          commitList.innerHTML = `
+            <div class="commit-row">
+              <span class="commit-msg">Could not load live commits right now.</span>
+              <span class="commit-meta">Visit github.com/${OWNER}/${REPO}</span>
+            </div>
+          `;
+        }
+
+        const repoGrid = document.getElementById("repo-grid");
+        const reposStatus = document.getElementById("repos-status");
+        if (Array.isArray(repos) && repos.length > 0) {
+          reposStatus.textContent = `${repos.length} public`;
+          repoGrid.innerHTML = repos
+            .map((r) => {
+              const name = escapeHtml(r.name);
+              const desc = escapeHtml(r.description || "No description yet.");
+              const lang = escapeHtml(r.language || "Repo");
+              const stars = r.stargazers_count ?? 0;
+              const url = escapeHtml(r.html_url);
+              return `
+                <a class="repo-card" href="${url}" target="_blank" rel="noopener noreferrer">
+                  <h3>${name}</h3>
+                  <p class="repo-desc">${desc}</p>
+                  <div class="repo-footer">
+                    <span>${lang}</span>
+                    <span>★ ${stars}</span>
+                  </div>
+                </a>
+              `;
+            })
+            .join("");
+        } else {
+          reposStatus.textContent = "Offline fallback";
+        }
+      }
+
+      async function fetchGitHubJson(path) {
+        const res = await fetch(`https://api.github.com${path}`, {
+          headers: { Accept: "application/vnd.github+json" },
+        });
+        if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+        return res.json();
+      }
+
+      async function syncGitHub(forceRefresh) {
+        syncPill.className = "sync-pill";
+        syncText.textContent = `Syncing ${OWNER}/${REPO}…`;
+
+        if (!forceRefresh) {
+          try {
+            const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
+            if (cached && Date.now() - cached.ts < CACHE_TTL_MS) {
+              renderRepoData(cached.repo, cached.commits, cached.repos);
+              syncPill.className = "sync-pill live";
+              syncText.textContent = `Connected to ${OWNER}/${REPO}`;
+              return;
+            }
+          } catch (_) {
+            // Ignore storage errors
+          }
+        }
+
+        try {
+          const [repo, commits, repos] = await Promise.all([
+            fetchGitHubJson(`/repos/${OWNER}/${REPO}`),
+            fetchGitHubJson(`/repos/${OWNER}/${REPO}/commits?per_page=5`),
+            fetchGitHubJson(`/users/${OWNER}/repos?sort=updated&per_page=6`),
+          ]);
+
+          renderRepoData(repo, commits, repos);
+          syncPill.className = "sync-pill live";
+          syncText.textContent = `Connected to ${OWNER}/${REPO}`;
+
+          try {
+            sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), repo, commits, repos }));
+          } catch (_) {
+            // Ignore storage errors
+          }
+        } catch (_) {
+          syncPill.className = "sync-pill offline";
+          syncText.textContent = `Offline / API limit (${OWNER}/${REPO})`;
+          renderRepoData(null, [], []);
+        }
+      }
+
+      refreshBtn.addEventListener("click", () => syncGitHub(true));
+      updateNotes();
+      syncGitHub(false);
     })();
   </script>
 </body>
