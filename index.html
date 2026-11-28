@@ -3,18 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Li Fah (ylfip) — Personal Homepage</title>
+  <title>ylfip — Personal Knowledge Site</title>
   <style>
     :root {
-      --bg: #111317;
-      --surface: #1a1d24;
-      --surface-hover: #222630;
-      --border: #2b303c;
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-2: #1e232d;
+      --border: #2a303d;
       --text: #f3f1ec;
-      --muted: #a1a7b3;
+      --muted: #9aa2b1;
       --accent: #f06438;
       --accent-soft: rgba(240, 100, 56, 0.14);
-      --max-width: 760px;
+      --green: #4ade80;
+      --green-soft: rgba(74, 222, 128, 0.12);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.12);
+      --blue: #60a5fa;
+      --blue-soft: rgba(96, 165, 250, 0.12);
+      --max-width: 920px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
     * {
@@ -25,14 +32,14 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
+      background: var(--bg);
       color: var(--text);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      padding: 2.5rem 1.25rem 4rem;
+      padding: 2rem 1.25rem 4rem;
     }
 
-    main {
+    .container {
       max-width: var(--max-width);
       margin: 0 auto;
     }
@@ -42,236 +49,673 @@
       text-decoration: none;
     }
 
-    .badge {
+    /* Top Nav */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #111317;
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    /* Hero */
+    header {
+      padding: 2.5rem 0 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--accent);
       background: var(--accent-soft);
-      padding: 0.35rem 0.75rem;
+      padding: 0.3rem 0.7rem;
       border-radius: 999px;
-      margin-bottom: 1.25rem;
-    }
-
-    .badge-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    header {
-      padding: 2rem 0 2.5rem;
-      border-bottom: 1px solid var(--border);
+      margin-bottom: 1rem;
     }
 
     h1 {
-      font-size: clamp(2rem, 5vw, 2.85rem);
+      font-size: clamp(1.9rem, 4.5vw, 2.75rem);
       font-weight: 750;
       letter-spacing: -0.03em;
       line-height: 1.15;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.75rem;
     }
 
-    .handle {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 1.25rem;
+    .subtitle {
+      color: #cfd4de;
+      font-size: 1.05rem;
+      max-width: 62ch;
+      margin-bottom: 1.5rem;
     }
 
-    .intro {
-      font-size: 1.08rem;
-      color: #d7dae0;
-      max-width: 60ch;
-      margin-bottom: 1.75rem;
-    }
-
-    .links {
+    .stats {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 1.25rem;
+      font-size: 0.88rem;
+      color: var(--muted);
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.6rem 1.05rem;
-      border-radius: 10px;
-      font-size: 0.92rem;
-      font-weight: 600;
+    .stats strong {
+      color: var(--text);
+      font-weight: 650;
+    }
+
+    /* Search & Filter Toolbar */
+    .toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1.75rem 0 1.25rem;
+    }
+
+    .search-wrap {
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.8rem 1rem 0.8rem 2.6rem;
+      border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface);
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s ease;
     }
 
-    .btn:hover {
-      background: var(--surface-hover);
-      border-color: #3e4556;
-      transform: translateY(-1px);
+    .search-input:focus {
+      border-color: var(--accent);
     }
 
-    .btn-primary {
+    .search-input::placeholder {
+      color: var(--muted);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 550;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: #3d4659;
+    }
+
+    .filter-btn.active {
       background: var(--accent);
       border-color: var(--accent);
       color: #111317;
+      font-weight: 650;
     }
 
-    .btn-primary:hover {
-      background: #ff774d;
-      border-color: #ff774d;
-    }
-
-    section {
-      padding: 2.25rem 0;
+    /* Sections */
+    .section-block {
+      padding: 1.5rem 0 2.25rem;
       border-bottom: 1px solid var(--border);
     }
 
-    section:last-of-type {
-      border-bottom: none;
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 1.15rem;
     }
 
     h2 {
       font-size: 1.2rem;
       font-weight: 700;
       letter-spacing: -0.01em;
-      margin-bottom: 1.15rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
     }
 
-    .grid {
+    .count-label {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Knowledge Notes Grid */
+    .notes-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 1rem;
     }
 
-    .card {
+    .note-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 1.2rem;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
 
-    .card:hover {
-      border-color: var(--accent);
+    .note-card:hover {
+      border-color: #3e4759;
       transform: translateY(-2px);
     }
 
-    .card-num {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 0.45rem;
+    .note-card.hidden {
+      display: none;
     }
 
-    .card h3 {
-      font-size: 1rem;
+    .note-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    .stage {
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+    }
+
+    .stage-seedling {
+      color: var(--amber);
+      background: var(--amber-soft);
+    }
+
+    .stage-growing {
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .stage-evergreen {
+      color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .note-card h3 {
+      font-size: 1.05rem;
       font-weight: 650;
-      margin-bottom: 0.35rem;
+      line-height: 1.35;
     }
 
-    .card p {
-      font-size: 0.9rem;
+    .note-summary {
+      font-size: 0.92rem;
       color: var(--muted);
     }
 
-    .note-box {
+    details {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+    }
+
+    summary {
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      list-style: none;
+      user-select: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::before {
+      content: "+ ";
+      font-family: var(--mono);
+    }
+
+    details[open] summary::before {
+      content: "− ";
+    }
+
+    .note-body {
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+      color: #d6dbe5;
+    }
+
+    .note-body ul {
+      padding-left: 1.15rem;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .note-body code,
+    .snippet code {
+      font-family: var(--mono);
+      font-size: 0.83em;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.12rem 0.38rem;
+      border-radius: 5px;
+      color: #f8b49b;
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 2.25rem 1rem;
       background: var(--surface);
       border: 1px dashed var(--border);
       border-radius: 14px;
-      padding: 1.25rem;
       color: var(--muted);
-      font-size: 0.95rem;
     }
 
-    .note-box h3 {
+    .empty-state.visible {
+      display: block;
+    }
+
+    /* Quick Reference */
+    .ref-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .snippet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem 1.2rem;
+    }
+
+    .snippet h3 {
+      font-size: 0.96rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .snippet pre {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: #d6dbe5;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem;
+      overflow-x: auto;
+    }
+
+    /* Buddy Notes */
+    .guestbook-box {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 1.2rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .guestbook-box h3 {
       color: var(--text);
-      font-size: 1rem;
-      margin-bottom: 0.35rem;
+      font-size: 0.98rem;
+      margin-bottom: 0.3rem;
     }
 
     footer {
-      margin-top: 2rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.85rem;
-      color: var(--muted);
+      padding-top: 1.75rem;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer a:hover {
+      color: var(--text);
+      text-decoration: underline;
     }
   </style>
 </head>
 <body>
-  <main>
-    <header>
-      <div class="badge">
-        <span class="badge-dot"></span>
-        Open Source Kickstart
+  <div class="container">
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand" href="#top">
+        <span class="brand-mark">yk</span>
+        <span>ylfip knowledge</span>
+      </a>
+      <div class="nav-links">
+        <a href="#notes">Notes</a>
+        <a href="#cheatsheets">Cheat Sheets</a>
+        <a href="#guestbook">Guestbook</a>
+        <a href="https://github.com/ylfip2026" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
-      <h1>Hi, I'm Li Fah</h1>
-      <p class="handle">@ylfip2026</p>
-      <p class="intro">
-        I'm a university student exploring software development, open source, and building things on the web.
-        Welcome to my personal corner of the internet.
+    </nav>
+
+    <header id="top">
+      <div class="eyebrow">Digital Garden &amp; Study Hub</div>
+      <h1>Li Fah's Knowledge Base</h1>
+      <p class="subtitle">
+        A living collection of notes, concepts, and cheat sheets from my university courses,
+        open source experiments, and software engineering practice.
       </p>
-      <div class="links">
-        <a class="btn btn-primary" href="https://github.com/ylfip2026" target="_blank" rel="noopener noreferrer">
-          GitHub
-        </a>
-        <a class="btn" href="https://github.com/ylfip2026/ylfip" target="_blank" rel="noopener noreferrer">
-          This Repo
-        </a>
-        <a class="btn" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
-          LinkedIn (Update URL)
-        </a>
+      <div class="stats">
+        <span><strong id="total-count">6</strong> notes</span>
+        <span><strong>4</strong> topics</span>
+        <span>Maintained by <strong>@ylfip2026</strong></span>
       </div>
     </header>
 
-    <section aria-labelledby="learning-heading">
-      <h2 id="learning-heading">3 Things I'm Learning</h2>
-      <div class="grid">
-        <article class="card">
-          <div class="card-num">01</div>
-          <h3>Git &amp; GitHub</h3>
-          <p>Commits, branches, pull requests, and collaborating on open source projects.</p>
-        </article>
-        <article class="card">
-          <div class="card-num">02</div>
-          <h3>Web Fundamentals</h3>
-          <p>Semantic HTML, responsive CSS layouts, and clean, fast static sites.</p>
-        </article>
-        <article class="card">
-          <div class="card-num">03</div>
-          <h3>Software Engineering</h3>
-          <p>Turning ideas into real projects during my degree and beyond.</p>
-        </article>
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          id="search-input"
+          class="search-input"
+          type="search"
+          placeholder="Search notes, topics, or commands (e.g. git, css, algorithms)..."
+          aria-label="Search knowledge notes"
+        />
       </div>
-    </section>
+      <div class="filters" role="group" aria-label="Filter by topic">
+        <button class="filter-btn active" type="button" data-topic="all">All</button>
+        <button class="filter-btn" type="button" data-topic="git">Git &amp; GitHub</button>
+        <button class="filter-btn" type="button" data-topic="web">Web Dev</button>
+        <button class="filter-btn" type="button" data-topic="cs">CS &amp; Degree</button>
+        <button class="filter-btn" type="button" data-topic="tools">Tools</button>
+      </div>
+    </div>
 
-    <section aria-labelledby="notes-heading">
-      <h2 id="notes-heading">Guestbook &amp; Buddy Notes</h2>
-      <div class="note-box">
-        <h3>Leave a note via Pull Request!</h3>
-        <p>Fork this repository, add a new <code>&lt;section&gt;</code> below, and open a PR.</p>
-      </div>
-      <!-- Buddies: paste your <section> note right below this line! -->
-    </section>
+    <main>
+      <section id="notes" class="section-block" aria-labelledby="notes-heading">
+        <div class="section-header">
+          <h2 id="notes-heading">Knowledge Notes</h2>
+          <span class="count-label" id="visible-count">Showing 6 of 6</span>
+        </div>
+
+        <div class="notes-grid" id="notes-grid">
+          <article class="note-card" data-topic="git" data-keywords="git commit branch push merge pull request">
+            <div class="note-meta">
+              <span class="tag">Git &amp; GitHub</span>
+              <span class="stage stage-evergreen">Evergreen</span>
+            </div>
+            <h3>Git Daily Workflow</h3>
+            <p class="note-summary">Core commands for tracking changes, branching safely, and syncing with GitHub.</p>
+            <details>
+              <summary>Read note</summary>
+              <div class="note-body">
+                <ul>
+                  <li>Check state before acting: <code>git status</code></li>
+                  <li>Stage specific files: <code>git add index.html</code></li>
+                  <li>Commit with clear intent: <code>git commit -m "Add note"</code></li>
+                  <li>Push branch upstream: <code>git push -u origin main</code></li>
+                </ul>
+              </div>
+            </details>
+          </article>
+
+          <article class="note-card" data-topic="git" data-keywords="fork pull request pr open source contribute">
+            <div class="note-meta">
+              <span class="tag">Git &amp; GitHub</span>
+              <span class="stage stage-growing">Growing</span>
+            </div>
+            <h3>Contributing via Pull Requests</h3>
+            <p class="note-summary">How forks, branches, and PR reviews keep shared codebases clean.</p>
+            <details>
+              <summary>Read note</summary>
+              <div class="note-body">
+                <ul>
+                  <li>Fork the upstream repository to your GitHub account.</li>
+                  <li>Create a focused branch for one change or feature.</li>
+                  <li>Open a Pull Request explaining <em>what</em> changed and <em>why</em>.</li>
+                  <li>Avoid editing the same lines concurrently to prevent merge conflicts.</li>
+                </ul>
+              </div>
+            </details>
+          </article>
+
+          <article class="note-card" data-topic="web" data-keywords="html semantic accessibility css layout grid flexbox">
+            <div class="note-meta">
+              <span class="tag">Web Dev</span>
+              <span class="stage stage-growing">Growing</span>
+            </div>
+            <h3>Semantic HTML &amp; Responsive CSS</h3>
+            <p class="note-summary">Structuring pages cleanly with zero frameworks using CSS Grid and variables.</p>
+            <details>
+              <summary>Read note</summary>
+              <div class="note-body">
+                <ul>
+                  <li>Use landmarks: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;footer&gt;</code>.</li>
+                  <li>Auto-fit responsive grids: <code>repeat(auto-fit, minmax(270px, 1fr))</code>.</li>
+                  <li>Define theme tokens in <code>:root</code> CSS custom properties.</li>
+                </ul>
+              </div>
+            </details>
+          </article>
+
+          <article class="note-card" data-topic="web" data-keywords="github pages static hosting deploy domain">
+            <div class="note-meta">
+              <span class="tag">Web Dev</span>
+              <span class="stage stage-evergreen">Evergreen</span>
+            </div>
+            <h3>Publishing with GitHub Pages</h3>
+            <p class="note-summary">Serving static HTML/CSS/JS straight from a repository for free.</p>
+            <details>
+              <summary>Read note</summary>
+              <div class="note-body">
+                <ul>
+                  <li>User site: repo named <code>username.github.io</code> serves at root URL.</li>
+                  <li>Project site: any repo can enable <strong>Settings → Pages</strong> from <code>main</code>.</li>
+                  <li>Always keep the entry file named lowercase <code>index.html</code>.</li>
+                </ul>
+              </div>
+            </details>
+          </article>
+
+          <article class="note-card" data-topic="cs" data-keywords="data structures algorithms complexity big o study y1s2">
+            <div class="note-meta">
+              <span class="tag">CS &amp; Degree</span>
+              <span class="stage stage-seedling">Seedling</span>
+            </div>
+            <h3>Problem Solving &amp; Complexity Notes</h3>
+            <p class="note-summary">Key habits for breaking down algorithms, time complexity, and debugging.</p>
+            <details>
+              <summary>Read note</summary>
+              <div class="note-body">
+                <ul>
+                  <li>Test edge cases early: empty input, single item, duplicates, large scale.</li>
+                  <li>Compare time vs. space trade-offs before optimizing prematurely.</li>
+                  <li>Write down invariants to verify loop and recursion correctness.</li>
+                </ul>
+              </div>
+            </details>
+          </article>
+
+          <article class="note-card" data-topic="tools" data-keywords="terminal cli powershell markdown documentation">
+            <div class="note-meta">
+              <span class="tag">Tools</span>
+              <span class="stage stage-seedling">Seedling</span>
+            </div>
+            <h3>Developer Environment &amp; Notes</h3>
+            <p class="note-summary">Lightweight tools and writing habits that make learning stick.</p>
+            <details>
+              <summary>Read note</summary>
+              <div class="note-body">
+                <ul>
+                  <li>Write notes in your own words right after solving a problem.</li>
+                  <li>Tag notes as <strong>Seedling</strong> (new), <strong>Growing</strong> (drafted), or <strong>Evergreen</strong> (refined).</li>
+                  <li>Keep snippets runnable and close to real projects.</li>
+                </ul>
+              </div>
+            </details>
+          </article>
+        </div>
+
+        <div id="empty-state" class="empty-state">
+          No matching notes found. Try clearing your search or selecting <strong>All</strong>.
+        </div>
+      </section>
+
+      <section id="cheatsheets" class="section-block" aria-labelledby="cheatsheets-heading">
+        <div class="section-header">
+          <h2 id="cheatsheets-heading">Quick Reference</h2>
+          <span class="count-label">Copy &amp; reuse</span>
+        </div>
+        <div class="ref-list">
+          <div class="snippet">
+            <h3>First-time Git identity</h3>
+            <pre>git config --global user.name "ylfip"
+git config --global user.email "you@example.com"</pre>
+          </div>
+          <div class="snippet">
+            <h3>Sync &amp; push updates</h3>
+            <pre>git add index.html
+git commit -m "Add new knowledge note"
+git push origin main</pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="guestbook" class="section-block" aria-labelledby="guestbook-heading">
+        <div class="section-header">
+          <h2 id="guestbook-heading">Guestbook &amp; Buddy Notes</h2>
+          <span class="count-label">Open to PRs</span>
+        </div>
+        <div class="guestbook-box">
+          <h3>Leave a note or resource recommendation!</h3>
+          <p>
+            Fork <a href="https://github.com/ylfip2026/ylfip" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">this repository</a>,
+            add a <code>&lt;section&gt;</code> below with a note or topic suggestion, and open a Pull Request.
+          </p>
+        </div>
+        <!-- Buddies: paste your <section> note right below this line! -->
+      </section>
+    </main>
 
     <footer>
-      <span>Built by Li Fah (ylfip)</span>
-      <span>Hosted with GitHub</span>
+      <span>ylfip knowledge · Built by Li Fah</span>
+      <span>
+        <a href="https://github.com/ylfip2026" target="_blank" rel="noopener noreferrer">github.com/ylfip2026</a>
+      </span>
     </footer>
-  </main>
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById("search-input");
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const cards = document.querySelectorAll(".note-card");
+      const visibleCount = document.getElementById("visible-count");
+      const emptyState = document.getElementById("empty-state");
+      let activeTopic = "all";
+
+      function updateNotes() {
+        const query = searchInput.value.trim().toLowerCase();
+        let shown = 0;
+
+        cards.forEach((card) => {
+          const topic = card.dataset.topic;
+          const keywords = (card.dataset.keywords || "").toLowerCase();
+          const text = card.textContent.toLowerCase();
+          const matchesTopic = activeTopic === "all" || topic === activeTopic;
+          const matchesQuery = !query || text.includes(query) || keywords.includes(query);
+
+          if (matchesTopic && matchesQuery) {
+            card.classList.remove("hidden");
+            shown += 1;
+          } else {
+            card.classList.add("hidden");
+          }
+        });
+
+        visibleCount.textContent = `Showing ${shown} of ${cards.length}`;
+        emptyState.classList.toggle("visible", shown === 0);
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterButtons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeTopic = btn.dataset.topic;
+          updateNotes();
+        });
+      });
+
+      searchInput.addEventListener("input", updateNotes);
+    })();
+  </script>
 </body>
 </html>
