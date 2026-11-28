@@ -597,168 +597,6 @@
       display: block;
     }
 
-    /* In-page Note Editor */
-    .notes-toolbar-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .editor-panel {
-      display: none;
-      background: var(--paper-card);
-      border: 1.5px solid var(--accent);
-      border-radius: 12px;
-      padding: 1.25rem;
-      margin-bottom: 1.25rem;
-      box-shadow: 0 8px 20px rgba(60, 42, 24, 0.08);
-    }
-
-    .editor-panel.open {
-      display: block;
-    }
-
-    .editor-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
-    }
-
-    .editor-header h3 {
-      font-family: var(--serif);
-      font-size: 1.08rem;
-      color: #1c1510;
-    }
-
-    .editor-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 0.85rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.32rem;
-      margin-bottom: 0.85rem;
-    }
-
-    .editor-grid .field {
-      margin-bottom: 0;
-    }
-
-    .field label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
-      font-family: var(--sans);
-      font-size: 0.92rem;
-      color: var(--ink);
-      background: var(--paper);
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      padding: 0.58rem 0.75rem;
-      outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .field textarea {
-      min-height: 105px;
-      resize: vertical;
-      line-height: 1.55;
-    }
-
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-    }
-
-    .field-hint {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .editor-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-    }
-
-    .note-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: 0.85rem;
-      padding-top: 0.65rem;
-      border-top: 1px dashed var(--border);
-    }
-
-    .btn-sm {
-      padding: 0.28rem 0.62rem;
-      font-size: 0.76rem;
-      border-radius: 6px;
-    }
-
-    .btn-danger {
-      color: #8f2d14;
-      border-color: rgba(184, 69, 37, 0.35);
-      background: var(--accent-soft);
-    }
-
-    .btn-danger:hover {
-      background: rgba(184, 69, 37, 0.2);
-      border-color: var(--accent);
-    }
-
-    .storage-note {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 0.9rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 1.25rem;
-      right: 1.25rem;
-      background: var(--ink);
-      color: var(--paper);
-      padding: 0.6rem 1rem;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-      opacity: 0;
-      transform: translateY(8px);
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 50;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     /* Commits List */
     .commit-list {
       display: grid;
@@ -858,6 +696,177 @@
       text-decoration: underline;
     }
 
+    /* Add Note Button */
+    .add-note-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.42rem 0.82rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 650;
+      border: 1.5px dashed var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .add-note-btn:hover {
+      background: var(--accent);
+      color: #fffaf0;
+      border-style: solid;
+    }
+
+    /* Note card action buttons */
+    .note-actions {
+      display: flex;
+      gap: 0.4rem;
+      margin-top: auto;
+      padding-top: 0.55rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .note-action-btn {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--paper-2);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .note-action-btn:hover {
+      color: var(--ink);
+      background: #e9dec7;
+    }
+
+    .note-action-btn.delete:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Modal Overlay */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(20, 16, 12, 0.72);
+      backdrop-filter: blur(4px);
+      justify-content: center;
+      align-items: center;
+      padding: 1.25rem;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--paper);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      padding: 1.75rem;
+    }
+
+    .modal h2 {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 650;
+      color: var(--ink);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--paper-card);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .form-group textarea {
+      min-height: 100px;
+      resize: vertical;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+
+    .form-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      margin-top: 1.35rem;
+    }
+
+    .modal-actions .btn {
+      font-size: 0.88rem;
+      padding: 0.52rem 1.1rem;
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(120%);
+      z-index: 1100;
+      background: #1c1510;
+      color: #faf4e6;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.65rem 1.25rem;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      transition: transform 0.3s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
     @media (max-width: 640px) {
       body {
         padding: 1rem 0.55rem 2.5rem;
@@ -927,9 +936,8 @@
             <span>Entries: <strong id="total-count">6</strong></span>
           </div>
           <div class="repo-actions">
-            <button id="open-editor-top" class="btn btn-primary" type="button">+ Write Note</button>
             <button id="refresh-btn" class="btn" type="button">↻ Sync Repo</button>
-            <a class="btn" href="https://github.com/ylfip2026/ylfip" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-primary" href="https://github.com/ylfip2026/ylfip" target="_blank" rel="noopener noreferrer">
               Open Repo ↗
             </a>
           </div>
@@ -960,72 +968,132 @@
         <section id="notes" class="section-block" aria-labelledby="notes-heading">
           <div class="section-header">
             <h2 id="notes-heading"><span class="chapter-tag">Ch. I</span>Knowledge Notes</h2>
-            <div class="notes-toolbar-actions">
+            <div style="display:flex;align-items:center;gap:0.75rem;">
+              <button class="add-note-btn" id="add-note-btn" type="button">✦ New Note</button>
               <span class="count-label" id="visible-count">Showing 6 of 6</span>
-              <button id="toggle-editor-btn" class="btn btn-primary btn-sm" type="button">+ New Note</button>
             </div>
           </div>
 
-          <form id="note-editor" class="editor-panel" aria-label="Write or edit note">
-            <div class="editor-header">
-              <h3 id="editor-title">Write a New Note</h3>
-              <button id="close-editor-btn" class="btn btn-sm" type="button">Close</button>
-            </div>
-            <input type="hidden" id="note-id" value="" />
-            <div class="editor-grid">
-              <div class="field">
-                <label for="note-title">Title</label>
-                <input id="note-title" type="text" required placeholder="e.g. Binary Search Notes" />
+          <div class="notes-grid" id="notes-grid">
+            <article class="note-card" data-topic="git" data-keywords="git commit branch push merge pull request">
+              <div class="note-meta">
+                <span class="tag">Git &amp; GitHub</span>
+                <span class="stage stage-evergreen">Evergreen</span>
               </div>
-              <div class="field">
-                <label for="note-topic">Chapter / Topic</label>
-                <select id="note-topic">
-                  <option value="git">Git &amp; GitHub</option>
-                  <option value="web">Web Dev</option>
-                  <option value="cs">CS &amp; Degree</option>
-                  <option value="tools">Tools</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="note-stage">Stage</label>
-                <select id="note-stage">
-                  <option value="seedling">Seedling</option>
-                  <option value="growing">Growing</option>
-                  <option value="evergreen">Evergreen</option>
-                </select>
-              </div>
-            </div>
-            <div class="field">
-              <label for="note-summary">Short Summary</label>
-              <input id="note-summary" type="text" required placeholder="One-sentence overview shown on the card..." />
-            </div>
-            <div class="field">
-              <label for="note-body">Note Points (one point per line)</label>
-              <textarea id="note-body" required placeholder="Use `backticks` for inline code.&#10;Each line becomes a bullet point in your book!"></textarea>
-              <span class="field-hint">Saved automatically in your browser (localStorage). Export JSON or copy HTML to save into GitHub.</span>
-            </div>
-            <div class="editor-actions">
-              <div class="notes-toolbar-actions">
-                <button class="btn btn-primary" type="submit" id="save-note-btn">Save Note</button>
-                <button class="btn" type="button" id="cancel-edit-btn">Cancel</button>
-              </div>
-            </div>
-          </form>
+              <h3>Git Daily Workflow</h3>
+              <p class="note-summary">Core commands for tracking changes, branching safely, and syncing with GitHub.</p>
+              <details>
+                <summary>Open page</summary>
+                <div class="note-body">
+                  <ul>
+                    <li>Check state before acting: <code>git status</code></li>
+                    <li>Stage specific files: <code>git add index.html</code></li>
+                    <li>Commit with clear intent: <code>git commit -m "Add note"</code></li>
+                    <li>Push branch upstream: <code>git push -u origin main</code></li>
+                  </ul>
+                </div>
+              </details>
+            </article>
 
-          <div class="notes-grid" id="notes-grid"></div>
+            <article class="note-card" data-topic="git" data-keywords="fork pull request pr open source contribute">
+              <div class="note-meta">
+                <span class="tag">Git &amp; GitHub</span>
+                <span class="stage stage-growing">Growing</span>
+              </div>
+              <h3>Contributing via Pull Requests</h3>
+              <p class="note-summary">How forks, branches, and PR reviews keep shared codebases clean.</p>
+              <details>
+                <summary>Open page</summary>
+                <div class="note-body">
+                  <ul>
+                    <li>Fork the upstream repository to your GitHub account.</li>
+                    <li>Create a focused branch for one change or feature.</li>
+                    <li>Open a Pull Request explaining <em>what</em> changed and <em>why</em>.</li>
+                    <li>Avoid editing the same lines concurrently to prevent merge conflicts.</li>
+                  </ul>
+                </div>
+              </details>
+            </article>
+
+            <article class="note-card" data-topic="web" data-keywords="html semantic accessibility css layout grid flexbox">
+              <div class="note-meta">
+                <span class="tag">Web Dev</span>
+                <span class="stage stage-growing">Growing</span>
+              </div>
+              <h3>Semantic HTML &amp; Responsive CSS</h3>
+              <p class="note-summary">Structuring pages cleanly with zero frameworks using CSS Grid and variables.</p>
+              <details>
+                <summary>Open page</summary>
+                <div class="note-body">
+                  <ul>
+                    <li>Use landmarks: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;footer&gt;</code>.</li>
+                    <li>Auto-fit responsive grids: <code>repeat(auto-fit, minmax(260px, 1fr))</code>.</li>
+                    <li>Define theme tokens in <code>:root</code> CSS custom properties.</li>
+                  </ul>
+                </div>
+              </details>
+            </article>
+
+            <article class="note-card" data-topic="web" data-keywords="github pages static hosting deploy workflow actions">
+              <div class="note-meta">
+                <span class="tag">Web Dev</span>
+                <span class="stage stage-evergreen">Evergreen</span>
+              </div>
+              <h3>Publishing with GitHub Pages</h3>
+              <p class="note-summary">Serving static HTML/CSS/JS automatically via GitHub Actions on push to <code>main</code>.</p>
+              <details>
+                <summary>Open page</summary>
+                <div class="note-body">
+                  <ul>
+                    <li>Push commits to <code>main</code> to trigger <code>.github/workflows/pages.yml</code>.</li>
+                    <li>In <strong>Settings → Pages</strong>, choose <strong>GitHub Actions</strong> or <strong>Deploy from a branch</strong>.</li>
+                    <li>Keep <code>.nojekyll</code> in the root so static files serve unmodified.</li>
+                  </ul>
+                </div>
+              </details>
+            </article>
+
+            <article class="note-card" data-topic="cs" data-keywords="data structures algorithms complexity big o study y1s2">
+              <div class="note-meta">
+                <span class="tag">CS &amp; Degree</span>
+                <span class="stage stage-seedling">Seedling</span>
+              </div>
+              <h3>Problem Solving &amp; Complexity Notes</h3>
+              <p class="note-summary">Key habits for breaking down algorithms, time complexity, and debugging.</p>
+              <details>
+                <summary>Open page</summary>
+                <div class="note-body">
+                  <ul>
+                    <li>Test edge cases early: empty input, single item, duplicates, large scale.</li>
+                    <li>Compare time vs. space trade-offs before optimizing prematurely.</li>
+                    <li>Write down invariants to verify loop and recursion correctness.</li>
+                  </ul>
+                </div>
+              </details>
+            </article>
+
+            <article class="note-card" data-topic="tools" data-keywords="terminal cli powershell markdown documentation">
+              <div class="note-meta">
+                <span class="tag">Tools</span>
+                <span class="stage stage-seedling">Seedling</span>
+              </div>
+              <h3>Developer Environment &amp; Notes</h3>
+              <p class="note-summary">Lightweight tools and writing habits that make learning stick.</p>
+              <details>
+                <summary>Open page</summary>
+                <div class="note-body">
+                  <ul>
+                    <li>Write notes in your own words right after solving a problem.</li>
+                    <li>Tag notes as <strong>Seedling</strong> (new), <strong>Growing</strong> (drafted), or <strong>Evergreen</strong> (refined).</li>
+                    <li>Keep snippets runnable and close to real projects.</li>
+                  </ul>
+                </div>
+              </details>
+            </article>
+          </div>
 
           <div id="empty-state" class="empty-state">
             No matching pages found. Try clearing your search or selecting <strong>All</strong>.
-          </div>
-
-          <div class="storage-note">
-            <span>Notes are saved locally in this browser.</span>
-            <div class="notes-toolbar-actions">
-              <button id="export-notes-btn" class="btn btn-sm" type="button">Export JSON</button>
-              <label class="btn btn-sm" for="import-notes-input" style="cursor: pointer;">Import JSON</label>
-              <input id="import-notes-input" type="file" accept="application/json" style="display: none;" />
-              <button id="reset-notes-btn" class="btn btn-sm" type="button">Reset Defaults</button>
-            </div>
           </div>
         </section>
 
@@ -1104,111 +1172,72 @@ git pull origin main</pre>
     </div>
   </div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <!-- Note Editor Modal -->
+  <div class="modal-overlay" id="note-modal">
+    <div class="modal">
+      <h2 id="modal-title">✦ New Knowledge Note</h2>
+      <input type="hidden" id="note-edit-id" value="" />
+
+      <div class="form-group">
+        <label for="note-title">Title</label>
+        <input type="text" id="note-title" placeholder="e.g. CSS Flexbox Cheatsheet" />
+      </div>
+
+      <div class="form-group">
+        <label for="note-topic">Topic</label>
+        <select id="note-topic">
+          <option value="git">Git &amp; GitHub</option>
+          <option value="web">Web Dev</option>
+          <option value="cs">CS &amp; Degree</option>
+          <option value="tools">Tools</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="note-stage">Stage</label>
+        <select id="note-stage">
+          <option value="seedling">🌱 Seedling (new idea)</option>
+          <option value="growing">🌿 Growing (drafted)</option>
+          <option value="evergreen">🌲 Evergreen (refined)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="note-summary">Summary</label>
+        <input type="text" id="note-summary" placeholder="One-line description of the note" />
+      </div>
+
+      <div class="form-group">
+        <label for="note-content">Content (one bullet point per line)</label>
+        <textarea id="note-content" placeholder="Each line becomes a bullet point.&#10;Use backticks for inline code: `git status`&#10;Use *asterisks* for bold text"></textarea>
+        <div class="form-hint">Tip: wrap text in `backticks` for <code>code</code> or *asterisks* for <strong>bold</strong>.</div>
+      </div>
+
+      <div class="form-group">
+        <label for="note-keywords">Search Keywords (comma-separated, optional)</label>
+        <input type="text" id="note-keywords" placeholder="e.g. flexbox, layout, responsive, align" />
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn" type="button" id="modal-cancel">Cancel</button>
+        <button class="btn btn-primary" type="button" id="modal-save">Save Note</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
 
   <script>
     (function () {
       const OWNER = "ylfip2026";
       const REPO = "ylfip";
       const CACHE_KEY = "ylfip_github_cache_v1";
-      const NOTES_KEY = "ylfip_book_notes_v1";
       const CACHE_TTL_MS = 5 * 60 * 1000;
+      const NOTES_STORAGE_KEY = "ylfip_user_notes_v1";
 
-      const TOPIC_LABELS = {
-        git: "Git & GitHub",
-        web: "Web Dev",
-        cs: "CS & Degree",
-        tools: "Tools",
-      };
-
-      const STAGE_LABELS = {
-        seedling: "Seedling",
-        growing: "Growing",
-        evergreen: "Evergreen",
-      };
-
-      const DEFAULT_NOTES = [
-        {
-          id: "git-workflow",
-          topic: "git",
-          stage: "evergreen",
-          title: "Git Daily Workflow",
-          summary: "Core commands for tracking changes, branching safely, and syncing with GitHub.",
-          bullets: [
-            "Check state before acting: `git status`",
-            "Stage specific files: `git add index.html`",
-            "Commit with clear intent: `git commit -m \"Add note\"`",
-            "Push branch upstream: `git push -u origin main`",
-          ],
-          keywords: "git commit branch push merge pull request",
-        },
-        {
-          id: "pull-requests",
-          topic: "git",
-          stage: "growing",
-          title: "Contributing via Pull Requests",
-          summary: "How forks, branches, and PR reviews keep shared codebases clean.",
-          bullets: [
-            "Fork the upstream repository to your GitHub account.",
-            "Create a focused branch for one change or feature.",
-            "Open a Pull Request explaining what changed and why.",
-            "Avoid editing the same lines concurrently to prevent merge conflicts.",
-          ],
-          keywords: "fork pull request pr open source contribute",
-        },
-        {
-          id: "semantic-html",
-          topic: "web",
-          stage: "growing",
-          title: "Semantic HTML & Responsive CSS",
-          summary: "Structuring pages cleanly with zero frameworks using CSS Grid and variables.",
-          bullets: [
-            "Use landmarks: `<header>`, `<nav>`, `<main>`, `<section>`, `<footer>`.",
-            "Auto-fit responsive grids: `repeat(auto-fit, minmax(260px, 1fr))`.",
-            "Define theme tokens in `:root` CSS custom properties.",
-          ],
-          keywords: "html semantic accessibility css layout grid flexbox",
-        },
-        {
-          id: "github-pages",
-          topic: "web",
-          stage: "evergreen",
-          title: "Publishing with GitHub Pages",
-          summary: "Serving static HTML/CSS/JS automatically via GitHub Actions on push to `main`.",
-          bullets: [
-            "Push commits to `main` to trigger `.github/workflows/pages.yml`.",
-            "In Settings -> Pages, choose GitHub Actions or Deploy from a branch.",
-            "Keep `.nojekyll` in the root so static files serve unmodified.",
-          ],
-          keywords: "github pages static hosting deploy workflow actions",
-        },
-        {
-          id: "cs-complexity",
-          topic: "cs",
-          stage: "seedling",
-          title: "Problem Solving & Complexity Notes",
-          summary: "Key habits for breaking down algorithms, time complexity, and debugging.",
-          bullets: [
-            "Test edge cases early: empty input, single item, duplicates, large scale.",
-            "Compare time vs. space trade-offs before optimizing prematurely.",
-            "Write down invariants to verify loop and recursion correctness.",
-          ],
-          keywords: "data structures algorithms complexity big o study y1s2",
-        },
-        {
-          id: "dev-habits",
-          topic: "tools",
-          stage: "seedling",
-          title: "Developer Environment & Notes",
-          summary: "Lightweight tools and writing habits that make learning stick.",
-          bullets: [
-            "Write notes in your own words right after solving a problem.",
-            "Tag notes as Seedling (new), Growing (drafted), or Evergreen (refined).",
-            "Keep snippets runnable and close to real projects.",
-          ],
-          keywords: "terminal cli powershell markdown documentation",
-        },
-      ];
+      const TOPIC_LABELS = { git: "Git &amp; GitHub", web: "Web Dev", cs: "CS &amp; Degree", tools: "Tools" };
+      const STAGE_LABELS = { seedling: "Seedling", growing: "Growing", evergreen: "Evergreen" };
 
       const searchInput = document.getElementById("search-input");
       const filterButtons = document.querySelectorAll(".filter-btn");
@@ -1219,105 +1248,166 @@ git pull origin main</pre>
       const syncPill = document.getElementById("sync-pill");
       const syncText = document.getElementById("sync-text");
       const refreshBtn = document.getElementById("refresh-btn");
-
-      const noteEditor = document.getElementById("note-editor");
-      const editorTitle = document.getElementById("editor-title");
-      const noteIdInput = document.getElementById("note-id");
-      const noteTitleInput = document.getElementById("note-title");
-      const noteTopicInput = document.getElementById("note-topic");
-      const noteStageInput = document.getElementById("note-stage");
-      const noteSummaryInput = document.getElementById("note-summary");
-      const noteBodyInput = document.getElementById("note-body");
-      const toggleEditorBtn = document.getElementById("toggle-editor-btn");
-      const openEditorTopBtn = document.getElementById("open-editor-top");
-      const closeEditorBtn = document.getElementById("close-editor-btn");
-      const cancelEditBtn = document.getElementById("cancel-edit-btn");
-      const exportNotesBtn = document.getElementById("export-notes-btn");
-      const importNotesInput = document.getElementById("import-notes-input");
-      const resetNotesBtn = document.getElementById("reset-notes-btn");
+      const addNoteBtn = document.getElementById("add-note-btn");
+      const noteModal = document.getElementById("note-modal");
+      const modalTitle = document.getElementById("modal-title");
+      const modalCancel = document.getElementById("modal-cancel");
+      const modalSave = document.getElementById("modal-save");
       const toastEl = document.getElementById("toast");
-
       let activeTopic = "all";
-      let notes = loadNotes();
-      let toastTimer = null;
 
+      /* ── Toast ── */
+      let toastTimer;
       function showToast(msg) {
         toastEl.textContent = msg;
         toastEl.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
       }
 
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#39;");
+      /* ── LocalStorage CRUD ── */
+      function loadUserNotes() {
+        try { return JSON.parse(localStorage.getItem(NOTES_STORAGE_KEY) || "[]"); }
+        catch { return []; }
+      }
+      function saveUserNotes(notes) {
+        localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(notes));
       }
 
-      function formatInlineCode(str) {
-        return escapeHtml(str).replace(/`([^`]+)`/g, "<code>$1</code>");
+      function formatContent(raw) {
+        return raw.replace(/`([^`]+)`/g, "<code>$1</code>")
+                   .replace(/\*([^*]+)\*/g, "<strong>$1</strong>");
       }
 
-      function loadNotes() {
-        try {
-          const saved = JSON.parse(localStorage.getItem(NOTES_KEY) || "null");
-          if (Array.isArray(saved) && saved.length > 0) return saved;
-        } catch (_) {
-          // Ignore storage errors
+      function buildNoteCard(note) {
+        const el = document.createElement("article");
+        el.className = "note-card";
+        el.dataset.topic = note.topic;
+        el.dataset.keywords = note.keywords || "";
+        el.dataset.noteId = note.id;
+
+        const lines = (note.content || "").split("\n").filter(l => l.trim());
+        const bullets = lines.map(l => `<li>${formatContent(escapeHtml(l))}</li>`).join("");
+
+        el.innerHTML = `
+          <div class="note-meta">
+            <span class="tag">${TOPIC_LABELS[note.topic] || note.topic}</span>
+            <span class="stage stage-${note.stage}">${STAGE_LABELS[note.stage] || note.stage}</span>
+          </div>
+          <h3>${escapeHtml(note.title)}</h3>
+          <p class="note-summary">${escapeHtml(note.summary)}</p>
+          <details>
+            <summary>Open page</summary>
+            <div class="note-body"><ul>${bullets}</ul></div>
+          </details>
+          <div class="note-actions">
+            <button class="note-action-btn edit" data-id="${note.id}" type="button">✎ Edit</button>
+            <button class="note-action-btn delete" data-id="${note.id}" type="button">✕ Delete</button>
+          </div>
+        `;
+        return el;
+      }
+
+      function renderUserNotes() {
+        // Remove existing user notes from grid
+        notesGrid.querySelectorAll(".note-card[data-note-id]").forEach(c => c.remove());
+        const notes = loadUserNotes();
+        notes.forEach(n => notesGrid.appendChild(buildNoteCard(n)));
+        updateNotes();
+      }
+
+      /* ── Modal ── */
+      function openModal(note) {
+        document.getElementById("note-edit-id").value = note ? note.id : "";
+        document.getElementById("note-title").value = note ? note.title : "";
+        document.getElementById("note-topic").value = note ? note.topic : "git";
+        document.getElementById("note-stage").value = note ? note.stage : "seedling";
+        document.getElementById("note-summary").value = note ? note.summary : "";
+        document.getElementById("note-content").value = note ? note.content : "";
+        document.getElementById("note-keywords").value = note ? note.keywords : "";
+        modalTitle.textContent = note ? "✎ Edit Note" : "✦ New Knowledge Note";
+        modalSave.textContent = note ? "Update Note" : "Save Note";
+        noteModal.classList.add("open");
+        document.getElementById("note-title").focus();
+      }
+
+      function closeModal() {
+        noteModal.classList.remove("open");
+      }
+
+      function saveFromModal() {
+        const title = document.getElementById("note-title").value.trim();
+        const summary = document.getElementById("note-summary").value.trim();
+        const content = document.getElementById("note-content").value.trim();
+        if (!title) { showToast("Please enter a title"); return; }
+        if (!content) { showToast("Please enter some content"); return; }
+
+        const editId = document.getElementById("note-edit-id").value;
+        const notes = loadUserNotes();
+        const noteData = {
+          id: editId || ("note_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
+          title,
+          topic: document.getElementById("note-topic").value,
+          stage: document.getElementById("note-stage").value,
+          summary: summary || title,
+          content,
+          keywords: document.getElementById("note-keywords").value.trim(),
+          updatedAt: new Date().toISOString(),
+        };
+
+        if (editId) {
+          const idx = notes.findIndex(n => n.id === editId);
+          if (idx >= 0) notes[idx] = noteData;
+          else notes.push(noteData);
+          showToast("Note updated ✓");
+        } else {
+          notes.push(noteData);
+          showToast("Note saved ✓");
         }
-        return DEFAULT_NOTES.map((n) => ({ ...n, bullets: [...n.bullets] }));
+
+        saveUserNotes(notes);
+        closeModal();
+        renderUserNotes();
       }
 
-      function saveNotes() {
-        try {
-          localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
-        } catch (_) {
-          // Ignore storage errors
+      function deleteNote(id) {
+        const notes = loadUserNotes().filter(n => n.id !== id);
+        saveUserNotes(notes);
+        showToast("Note deleted");
+        renderUserNotes();
+      }
+
+      function editNote(id) {
+        const note = loadUserNotes().find(n => n.id === id);
+        if (note) openModal(note);
+      }
+
+      /* ── Event listeners for modal ── */
+      addNoteBtn.addEventListener("click", () => openModal(null));
+      modalCancel.addEventListener("click", closeModal);
+      modalSave.addEventListener("click", saveFromModal);
+      noteModal.addEventListener("click", (e) => { if (e.target === noteModal) closeModal(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && noteModal.classList.contains("open")) closeModal(); });
+
+      /* ── Delegate edit/delete clicks on notes grid ── */
+      notesGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest(".note-action-btn");
+        if (!btn) return;
+        const id = btn.dataset.id;
+        if (btn.classList.contains("edit")) editNote(id);
+        else if (btn.classList.contains("delete")) {
+          if (confirm("Delete this note? (This cannot be undone)")) deleteNote(id);
         }
+      });
+
+      /* ── Search & filter ── */
+      function getCards() {
+        return Array.from(notesGrid.querySelectorAll(".note-card"));
       }
 
-      function renderNotes() {
-        notesGrid.innerHTML = notes
-          .map((n) => {
-            const topicLabel = TOPIC_LABELS[n.topic] || "Notes";
-            const stageKey = STAGE_LABELS[n.stage] ? n.stage : "seedling";
-            const stageLabel = STAGE_LABELS[stageKey];
-            const bulletsHtml = (n.bullets || [])
-              .map((line) => `<li>${formatInlineCode(line)}</li>`)
-              .join("");
-
-            return `
-              <article class="note-card" data-id="${escapeHtml(n.id)}" data-topic="${escapeHtml(n.topic)}" data-keywords="${escapeHtml(n.keywords || "")}">
-                <div class="note-meta">
-                  <span class="tag">${escapeHtml(topicLabel)}</span>
-                  <span class="stage stage-${stageKey}">${escapeHtml(stageLabel)}</span>
-                </div>
-                <h3>${escapeHtml(n.title)}</h3>
-                <p class="note-summary">${formatInlineCode(n.summary)}</p>
-                <details>
-                  <summary>Open page</summary>
-                  <div class="note-body">
-                    <ul>${bulletsHtml}</ul>
-                    <div class="note-actions">
-                      <button class="btn btn-sm" type="button" data-action="edit" data-id="${escapeHtml(n.id)}">Edit</button>
-                      <button class="btn btn-sm btn-danger" type="button" data-action="delete" data-id="${escapeHtml(n.id)}">Delete</button>
-                    </div>
-                  </div>
-                </details>
-              </article>
-            `;
-          })
-          .join("");
-
-        updateNotesFilter();
-      }
-
-      function updateNotesFilter() {
+      function updateNotes() {
         const query = searchInput.value.trim().toLowerCase();
-        const cards = Array.from(notesGrid.querySelectorAll(".note-card"));
+        const cards = getCards();
         let shown = 0;
 
         cards.forEach((card) => {
@@ -1340,144 +1430,16 @@ git pull origin main</pre>
         emptyState.classList.toggle("visible", shown === 0);
       }
 
-      function openEditor(note) {
-        if (note) {
-          editorTitle.textContent = "Edit Note";
-          noteIdInput.value = note.id;
-          noteTitleInput.value = note.title;
-          noteTopicInput.value = note.topic;
-          noteStageInput.value = note.stage;
-          noteSummaryInput.value = note.summary;
-          noteBodyInput.value = (note.bullets || []).join("\n");
-        } else {
-          editorTitle.textContent = "Write a New Note";
-          noteIdInput.value = "";
-          noteEditor.reset();
-        }
-        noteEditor.classList.add("open");
-        noteEditor.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        noteTitleInput.focus();
-      }
-
-      function closeEditor() {
-        noteEditor.classList.remove("open");
-        noteIdInput.value = "";
-        noteEditor.reset();
-      }
-
-      toggleEditorBtn.addEventListener("click", () => {
-        if (noteEditor.classList.contains("open") && !noteIdInput.value) {
-          closeEditor();
-        } else {
-          openEditor(null);
-        }
-      });
-
-      openEditorTopBtn.addEventListener("click", () => openEditor(null));
-      closeEditorBtn.addEventListener("click", closeEditor);
-      cancelEditBtn.addEventListener("click", closeEditor);
-
-      noteEditor.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const title = noteTitleInput.value.trim();
-        const summary = noteSummaryInput.value.trim();
-        const bullets = noteBodyInput.value
-          .split(/\r?\n/)
-          .map((line) => line.replace(/^[-*]\s+/, "").trim())
-          .filter(Boolean);
-
-        if (!title || !summary || bullets.length === 0) return;
-
-        const existingId = noteIdInput.value;
-        const entry = {
-          id: existingId || `note-${Date.now()}`,
-          topic: noteTopicInput.value,
-          stage: noteStageInput.value,
-          title,
-          summary,
-          bullets,
-          keywords: `${title} ${summary}`.toLowerCase(),
-        };
-
-        if (existingId) {
-          notes = notes.map((n) => (n.id === existingId ? entry : n));
-          showToast("Note updated");
-        } else {
-          notes = [entry, ...notes];
-          showToast("Note added to your book");
-        }
-
-        saveNotes();
-        renderNotes();
-        closeEditor();
-      });
-
-      notesGrid.addEventListener("click", (e) => {
-        const btn = e.target.closest("button[data-action]");
-        if (!btn) return;
-        const id = btn.dataset.id;
-        const action = btn.dataset.action;
-
-        if (action === "edit") {
-          const target = notes.find((n) => n.id === id);
-          if (target) openEditor(target);
-        } else if (action === "delete") {
-          notes = notes.filter((n) => n.id !== id);
-          saveNotes();
-          renderNotes();
-          showToast("Note removed");
-        }
-      });
-
-      exportNotesBtn.addEventListener("click", () => {
-        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "ylfip-knowledge-notes.json";
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast("Exported notes JSON");
-      });
-
-      importNotesInput.addEventListener("change", (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(String(reader.result));
-            if (!Array.isArray(parsed)) throw new Error("Invalid format");
-            notes = parsed.filter((n) => n && n.title && n.summary);
-            saveNotes();
-            renderNotes();
-            showToast(`Imported ${notes.length} notes`);
-          } catch (_) {
-            showToast("Invalid JSON notes file");
-          }
-          importNotesInput.value = "";
-        };
-        reader.readAsText(file);
-      });
-
-      resetNotesBtn.addEventListener("click", () => {
-        notes = DEFAULT_NOTES.map((n) => ({ ...n, bullets: [...n.bullets] }));
-        saveNotes();
-        renderNotes();
-        closeEditor();
-        showToast("Restored starter notes");
-      });
-
       filterButtons.forEach((btn) => {
         btn.addEventListener("click", () => {
           filterButtons.forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           activeTopic = btn.dataset.topic;
-          updateNotesFilter();
+          updateNotes();
         });
       });
 
-      searchInput.addEventListener("input", updateNotesFilter);
+      searchInput.addEventListener("input", updateNotes);
 
       function formatDate(iso) {
         if (!iso) return "—";
@@ -1485,6 +1447,15 @@ git pull origin main</pre>
         return Number.isNaN(d.getTime())
           ? "—"
           : d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
       }
 
       function renderRepoData(repo, commits, repos) {
@@ -1605,7 +1576,7 @@ git pull origin main</pre>
       }
 
       refreshBtn.addEventListener("click", () => syncGitHub(true));
-      renderNotes();
+      renderUserNotes();
       syncGitHub(false);
     })();
   </script>
